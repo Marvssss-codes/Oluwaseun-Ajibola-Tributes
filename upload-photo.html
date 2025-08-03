@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Photo | In Loving Memory of Oluwaseun Richard Ajibola</title>
+    <link rel="icon" href="images/Uncle Seun.jpg">
+    <link rel="stylesheet" href="css/upload-photo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.5/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/upload-photo.js" defer></script>
+</head>
+<body>
+    <!-- Floating Polaroids -->
+    <div class="polaroid polaroid-1">
+        <div class="polaroid-inner"></div>
+    </div>
+    <div class="polaroid polaroid-2">
+        <div class="polaroid-inner"></div>
+    </div>
+    <div class="polaroid polaroid-3">
+        <div class="polaroid-inner"></div>
+    </div>
+    <div class="polaroid polaroid-4">
+        <div class="polaroid-inner"></div>
+    </div>
+
+    <a href="gallery.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Gallery
+    </a>
+
+    <div class="container">
+        <h1 class="page-title">Share Your Photo</h1>
+
+        <div class="form-container">
+            <div class="form-wrapper">
+                <svg class="heart-lens" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#d1b8a3" stroke-width="3" />
+                    <circle cx="50" cy="50" r="35" fill="#f8f1e9" opacity="0.7" />
+                    <path d="M50,65 C50,65 35,52 35,40 C35,33 40,30 45,30 C48,30 50,32 50,32 C50,32 52,30 55,30 C60,30 65,33 65,40 C65,52 50,65 50,65 Z" fill="#d1b8a3" />
+                    <circle cx="35" cy="35" r="5" fill="#ffffff" opacity="0.8" />
+                    <circle cx="40" cy="30" r="2" fill="#ffffff" opacity="0.6" />
+                </svg>
+
+                <div id="uploadForm" class="upload-form">
+                    <form id="photoUploadForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Your name (optional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="photo">Upload Photo*</label>
+                            <div class="upload-area" id="uploadArea">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <p class="upload-text">Click or drag photo to upload</p>
+                                <p class="upload-hint">Supported formats: JPG, PNG, GIF (Max: 5MB)</p>
+                                <input type="file" id="photo" class="file-input" accept="image/*" required>
+                            </div>
+                            <div class="preview-container" id="previewContainer">
+                                <img src="" alt="Preview" class="preview-image" id="previewImage">
+                                <div class="file-name" id="fileName"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="photoDescription">Caption or Description (Optional)</label>
+                            <textarea id="photoDescription" class="form-control" placeholder="E.g. Wedding Day, 1984"></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-upload"></i> Upload Photo
+                        </button>
+                    </form>
+                </div>
+
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <h3>Photo Uploaded!</h3>
+                    <p>Thank you for sharing this special memory.</p>
+                    <a href="gallery.html" class="back-to-gallery">
+                        <i class="fas fa-images"></i> Back to Gallery
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

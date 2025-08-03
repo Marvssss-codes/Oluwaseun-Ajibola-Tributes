@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Tribute | In Loving Memory of Oluwaseun Richard Ajibola</title>
+        <link rel="icon" href="images/Uncle Seun.jpg">
+    <link rel="stylesheet" href="css/add.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- Use UMD version (not ESM) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.5/dist/umd/supabase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/add.js"></script>
+</head>
+
+<body>
+    <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="container">
+        <h1 class="page-title">Share Your Tribute</h1>
+
+        <div class="form-container">
+            <!-- Candle SVG -->
+            <svg class="candle-svg" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="flameGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                        <stop offset="0%" stop-color="#ffcc66" />
+                        <stop offset="100%" stop-color="#ff9933" />
+                    </radialGradient>
+                    <filter id="flameBlur" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
+                    </filter>
+                </defs>
+                <!-- Candle -->
+                <rect x="35" y="60" width="30" height="120" rx="2" fill="#f8f1e9" />
+                <!-- Candle shadow/highlight -->
+                <rect x="35" y="60" width="5" height="120" rx="2" fill="#e7d4c0" opacity="0.5" />
+                <rect x="60" y="60" width="5" height="120" rx="2" fill="#d1b8a3" opacity="0.3" />
+                <!-- Wick -->
+                <line x1="50" y1="60" x2="50" y2="40" stroke="#7a5d4e" stroke-width="2" />
+                <!-- Flame -->
+                <path d="M50,40 C55,30 60,25 50,15 C40,25 45,30 50,40 Z" fill="url(#flameGradient)"
+                    filter="url(#flameBlur)">
+                    <animate attributeName="d" values="M50,40 C55,30 60,25 50,15 C40,25 45,30 50,40 Z;
+                                M50,40 C52,30 58,25 50,15 C42,25 48,30 50,40 Z;
+                                M50,40 C55,30 60,25 50,15 C40,25 45,30 50,40 Z" dur="3s" repeatCount="indefinite" />
+                </path>
+                <!-- Glow -->
+                <circle cx="50" cy="25" r="15" fill="#ffcc66" opacity="0.2" filter="url(#flameBlur)">
+                    <animate attributeName="opacity" values="0.2;0.3;0.2" dur="2s" repeatCount="indefinite" />
+                </circle>
+                <!-- Base -->
+                <rect x="30" y="180" width="40" height="10" rx="3" fill="#d1b8a3" />
+            </svg>
+
+            <div class="form-wrapper">
+                <!-- Rose Border SVG -->
+                <svg class="rose-border" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Top Left Corner -->
+                    <path d="M20,20 C30,10 40,15 30,25 C40,35 30,40 20,30 C10,40 5,30 15,20 C5,10 10,10 20,20 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" />
+                    <!-- Top Right Corner -->
+                    <path
+                        d="M380,20 C370,10 360,15 370,25 C360,35 370,40 380,30 C390,40 395,30 385,20 C395,10 390,10 380,20 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" />
+                    <!-- Bottom Left Corner -->
+                    <path
+                        d="M20,480 C30,490 40,485 30,475 C40,465 30,460 20,470 C10,460 5,470 15,480 C5,490 10,490 20,480 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" />
+                    <!-- Bottom Right Corner -->
+                    <path
+                        d="M380,480 C370,490 360,485 370,475 C360,465 370,460 380,470 C390,460 395,470 385,480 C395,490 390,490 380,480 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" />
+
+                    <!-- Top Border -->
+                    <path
+                        d="M40,20 C60,15 80,25 100,20 C120,15 140,25 160,20 C180,15 200,25 220,20 C240,15 260,25 280,20 C300,15 320,25 340,20 C360,15 380,20 380,20"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" stroke-dasharray="2,4" />
+
+                    <!-- Right Border -->
+                    <path
+                        d="M380,40 C385,60 375,80 380,100 C385,120 375,140 380,160 C385,180 375,200 380,220 C385,240 375,260 380,280 C385,300 375,320 380,340 C385,360 380,380 380,380"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" stroke-dasharray="2,4" />
+
+                    <!-- Bottom Border -->
+                    <path
+                        d="M40,480 C60,485 80,475 100,480 C120,485 140,475 160,480 C180,485 200,475 220,480 C240,485 260,475 280,480 C300,485 320,475 340,480 C360,485 380,480 380,480"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" stroke-dasharray="2,4" />
+
+                    <!-- Left Border -->
+                    <path
+                        d="M20,40 C15,60 25,80 20,100 C15,120 25,140 20,160 C15,180 25,200 20,220 C15,240 25,260 20,280 C15,300 25,320 20,340 C15,360 20,380 20,380"
+                        fill="none" stroke="#d1b8a3" stroke-width="1" stroke-dasharray="2,4" />
+
+                    <!-- Small roses scattered around -->
+                    <path d="M50,50 C55,45 60,47 55,52 C60,57 55,60 50,55 C45,60 42,55 47,50 C42,45 45,45 50,50 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="0.7" />
+                    <path
+                        d="M350,50 C355,45 360,47 355,52 C360,57 355,60 350,55 C345,60 342,55 347,50 C342,45 345,45 350,50 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="0.7" />
+                    <path
+                        d="M50,450 C55,445 60,447 55,452 C60,457 55,460 50,455 C45,460 42,455 47,450 C42,445 45,445 50,450 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="0.7" />
+                    <path
+                        d="M350,450 C355,445 360,447 355,452 C360,457 355,460 350,455 C345,460 342,455 347,450 C342,445 345,445 350,450 Z"
+                        fill="none" stroke="#d1b8a3" stroke-width="0.7" />
+                </svg>
+
+                <div id="tributeForm" class="tribute-form">
+                    <form id="submitTributeForm">
+                        <div class="form-group">
+                            <label for="name">Your Name (Optional)</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="relationship">Relationship (Optional)</label>
+                            <input type="text" id="relationship" class="form-control"
+                                placeholder="e.g. Friend, Family, Colleague">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Tribute Message*</label>
+                            <textarea id="message" class="form-control"
+                                placeholder="Share your memories, thoughts, or wishes..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload Photo (Optional)</label>
+                            <div class="photo-upload-section">
+                                <div class="photo-upload-container">
+                                    <div class="photo-preview-container">
+                                        <div class="photo-preview" id="photoPreview">
+                                            <img id="previewImage" src="#" alt="Preview">
+                                            <div class="photo-preview-placeholder" id="previewPlaceholder">
+                                                <i class="fas fa-image"></i>
+                                                <p>Image Preview</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="photo-guidelines">
+                                            <h4>Photo Guidelines</h4>
+                                            <ul>
+                                                <li><i class="fas fa-check-circle"></i> Recommended size: 800x600 pixels
+                                                    or larger</li>
+                                                <li><i class="fas fa-check-circle"></i> Maximum file size: 5MB</li>
+                                                <li><i class="fas fa-check-circle"></i> Supported formats: JPG, PNG, GIF
+                                                </li>
+                                                <li><i class="fas fa-check-circle"></i> Clear, high-quality images work
+                                                    best</li>
+                                                <li><i class="fas fa-check-circle"></i> Photos will be displayed in the
+                                                    gallery</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="file-upload">
+                                        <input type="file" id="photo" accept="image/*" style="display: none;">
+                                        <label for="photo" class="file-upload-btn">Choose a Photo</label>
+                                        <span id="fileName" class="file-name"></span>
+                                    </div>
+
+                                    <div class="photo-description">
+                                        <label for="photoDescription">Photo Description (Optional)</label>
+                                        <textarea id="photoDescription" class="form-control"
+                                            placeholder="Describe this photo, when it was taken, or what makes it special..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Tribute
+                        </button>
+                    </form>
+                </div>
+
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-heart success-icon"></i>
+                    <h3>Thank You</h3>
+                    <p>Your tribute has been received and cherished.</p>
+                    <a href="index.html" class="submit-btn">
+                        <i class="fas fa-home"></i> Return Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

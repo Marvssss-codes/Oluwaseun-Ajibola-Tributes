@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tribute Wall | In Loving Memory of Oluwaseun Richard Ajibola</title>
+      <link rel="icon" href="images/Uncle Seun.jpg">
+
+  <link rel="stylesheet" href="css/wall.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.5/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/wall.js" type="module"></script>
+</head>
+
+<body>
+  <div class="background-light"></div>
+  <div class="background-petals" id="petals"></div>
+
+  <a href="index.html" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a>
+
+  <div class="container">
+    <h1 class="page-title">Tribute Wall</h1>
+
+    <div class="search-container">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by name or relationship..." />
+    </div>
+
+    <div class="tributes-grid" id="tributesGrid">
+      <!-- Tribute cards will be dynamically inserted here -->
+    </div>
+
+    <!-- No Results Message -->
+    <div class="no-results" id="noResults" style="display: none;">
+      <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 15px; opacity: 0.5;"></i>
+      <p>No tributes found matching your search.</p>
+      <p style="margin-top: 10px; font-size: 0.9rem;">Try a different name or relationship.</p>
+    </div>
+  </div>
+</body>
+
+</html>

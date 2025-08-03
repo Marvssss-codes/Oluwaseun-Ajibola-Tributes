@@ -1,0 +1,344 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff9f5;
+            color: #5b4235;
+            overflow-x: hidden;
+        }
+
+        .feather-svg {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            opacity: 0.6;
+            z-index: 10;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        .dandelion-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.2;
+        }
+
+        .dandelion-seed {
+            position: absolute;
+            background-color: #d1b8a3;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+            }
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 30px;
+            z-index: 2;
+            border-radius: 50%;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: pulse 4s infinite ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* New glow effect for image */
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            background: radial-gradient(circle, rgba(231,212,192,0.6) 0%, rgba(231,212,192,0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: glowPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        .halo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            height: 340px;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #5b4235;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #7a5d4e;
+        }
+
+        .hero-content .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: #5b4235;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .biography {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1.5s ease-in-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .bio-card {
+            background-color: #f8f1e9;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .bio-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #5b4235;
+            text-align: center;
+        }
+
+        .bio-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #7a5d4e;
+            margin-bottom: 20px;
+            font-family: serif;
+        }
+
+        .flower-divider {
+            text-align: center;
+            margin: 40px 0;
+            height: 40px;
+        }
+
+        .buttons-section {
+            padding: 20px 20px 80px;
+            text-align: center;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .memorial-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e7d4c0;
+            color: #5b4235;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+            min-width: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* New glow effect for buttons */
+        .memorial-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #e7d4c0, #d1b8a3, #e7d4c0);
+            border-radius: 10px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .memorial-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            background-color: #d1b8a3;
+        }
+
+        .memorial-btn:hover::before {
+            opacity: 1;
+            animation: glowButton 1.5s infinite alternate;
+        }
+
+        @keyframes glowButton {
+            0% {
+                box-shadow: 0 0 5px #e7d4c0, 0 0 10px #e7d4c0;
+            }
+            100% {
+                box-shadow: 0 0 10px #e7d4c0, 0 0 20px #e7d4c0, 0 0 30px #e7d4c0;
+            }
+        }
+
+        .memorial-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 0.5rem;
+            }
+            
+            .hero-content .quote {
+                font-size: 1.2rem;
+            }
+            
+            .bio-card {
+                padding: 30px;
+            }
+            
+            .bio-card h2 {
+                font-size: 1.8rem;
+            }
+
+            .bio-card p {
+                font-size: 1rem;
+            }   
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
